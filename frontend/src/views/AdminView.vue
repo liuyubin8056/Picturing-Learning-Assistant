@@ -13,6 +13,11 @@ import {
 import { applyLogin, currentUser, clearLogin } from '../store/user'
 import Icon from '../components/Icon.vue'
 import TrendChart from '../components/TrendChart.vue'
+import { isPaper } from '../store/theme'
+
+// 图表色跟随皮肤：纸感用墨绿/金，现代版保留蓝紫
+const chartApiColor = computed(() => (isPaper.value ? '#3c5a48' : '#4c6fff'))
+const chartTokenColor = computed(() => (isPaper.value ? '#b39a62' : '#8b5cf6'))
 
 defineOptions({ name: 'AdminView' })
 
@@ -539,7 +544,7 @@ onMounted(async () => {
               <span class="chart-title">API 调用量</span>
               <span class="chart-total">{{ (tlTotals.api_hits ?? 0).toLocaleString() }} 次</span>
             </div>
-            <TrendChart :points="apiPoints" color="#4c6fff" :height="150" unit=" 次" />
+            <TrendChart :points="apiPoints" :color="chartApiColor" :height="150" unit=" 次" />
             <div class="chart-foot">
               峰值 {{ timeline?.peak?.api_hits?.value ?? 0 }} 次 · {{ timeline?.peak?.api_hits?.day || '—' }}
               <span v-if="activeDays < tlSeries.length" class="chart-note">
@@ -553,7 +558,7 @@ onMounted(async () => {
               <span class="chart-title">Token 用量</span>
               <span class="chart-total">{{ (tlTotals.tokens_total ?? 0).toLocaleString() }}</span>
             </div>
-            <TrendChart :points="tokenPoints" color="#8b5cf6" :height="150" unit=" tokens" />
+            <TrendChart :points="tokenPoints" :color="chartTokenColor" :height="150" unit=" tokens" />
             <div class="chart-foot">
               输入 {{ fmt(tlTotals.tokens_prompt ?? 0) }} · 输出 {{ fmt(tlTotals.tokens_completion ?? 0) }}
             </div>

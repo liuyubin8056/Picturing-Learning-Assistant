@@ -3,6 +3,7 @@ import { ref, computed, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { sendEmailCode, loginByCode, setNickname } from '../api'
 import { applyLogin } from '../store/user'
+import { isPaper } from '../store/theme'
 import Icon from '../components/Icon.vue'
 
 // 组件名：App.vue 的 keep-alive 用它把登录页排除在缓存外
@@ -116,9 +117,12 @@ function finish() {
   <div class="screen login-screen">
     <!-- 首屏引导 -->
     <section class="hero">
-      <span class="hero-eq one">∫</span>
-      <span class="hero-eq two">∑</span>
-      <span class="hero-eq three">lim</span>
+      <span v-if="isPaper" class="hero-mark" aria-hidden="true">学习档案</span>
+      <template v-else>
+        <span class="hero-eq one">∫</span>
+        <span class="hero-eq two">∑</span>
+        <span class="hero-eq three">lim</span>
+      </template>
       <p class="hero-eyebrow">
         <Icon name="sparkles" :size="13" :stroke="2" />
         学习档案

@@ -3,6 +3,9 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import 'katex/dist/katex.min.css'
 import './styles/base.css'
+// 皮肤层必须排在后：它把纸感皮肤的所有规则挂在 html[data-skin='paper'] 下
+import './styles/skin-paper.css'
+import './styles/skin-paper-views.css'
 
 import CameraView from './views/CameraView.vue'
 import PracticeView from './views/PracticeView.vue'
@@ -11,6 +14,7 @@ import ProfileView from './views/ProfileView.vue'
 import LoginView from './views/LoginView.vue'
 import PrivacyView from './views/PrivacyView.vue'
 import AdminView from './views/AdminView.vue'
+import SettingsView from './views/SettingsView.vue'
 import { authReady, bootstrapAuth, currentUser } from './store/user'
 
 const router = createRouter({
@@ -52,6 +56,11 @@ const router = createRouter({
       path: '/profile',
       component: ProfileView,
       meta: { title: '我的档案', subtitle: '错题本、学习画像与个人设置' },
+    },
+    {
+      path: '/settings',
+      component: SettingsView,
+      meta: { title: '设置', subtitle: '外观与界面风格' },
     },
   ],
 })

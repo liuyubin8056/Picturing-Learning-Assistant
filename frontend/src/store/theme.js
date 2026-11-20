@@ -1,28 +1,47 @@
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-// 主题：浅色 / 深色 / 跟随系统
-// - index.html 里的内联脚本会在首屏前先应用一次，避免深色闪白
-// - 默认浅色；选「跟随系统」时记住选择，系统主题变化实时生效
-const KEY = 'spl_theme'
+// 两套独立的偏好：
+//   theme —— 明暗（light / dark / system），影响颜色令牌
+//   skin  —— 界面风格（modern 现代 / paper 仿古纸感），影响整套视觉
+// 两者正交，可以「纸感 + 深色」组合。
+// index.html 的内联脚本会在首屏前先应用一次，避免闪白/闪现代版。
+const THEME_KEY = 'spl_theme'
+const SKIN_KEY = 'spl_skin'
+
 const media = typeof window !== 'undefined' && window.matchMedia
   ? window.matchMedia('(prefers-color-scheme: dark)')
   : null
 
-const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null
+const savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem(THEME_KEY) : null
+const savedSkin = typeof localStorage !== 'undefined' ? localStorage.getItem(SKIN_KEY) : null
 
-// 默认浅色：进入应用先看到明亮的主界面，深色留给夜间主动选择
-// mode 是用户的选择（light/dark/system），theme 是最终生效的主题
-export const mode = ref(['light', 'dark', 'system'].includes(saved) ? saved : 'light')
+// 默认浅色 + 现代版：进入应用先看到原本的主界面，另两套由用户主动选
+export const mode = ref(['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'light')
 export const theme = ref(
   mode.value === 'system' ? (media && media.matches ? 'dark' : 'light') : mode.value
 )
 
-function apply(value) {
+export const SKINS = [
+  { key: 'modern', label: '现代简约' },
+  { key: 'paper', label: '仿古纸感' },
+]
+
+export const skin = ref(savedSkin === 'paper' ? 'paper' : 'modern')
+export const isPaper = computed(() => skin.value === 'paper')
+
+// 不同皮肤的浏览器地址栏配色（移动端状态栏会跟着变）
+const THEME_COLOR = {
+  modern: { light: '#F4F6FD', dark: '#0A0F1E' },
+  paper: { light: '#F7F6EF', dark: '#101510' },
+}
+
+function apply(value, skinValue) {
   const root = document.documentElement
   root.dataset.theme = value
+  root.dataset.skin = skinValue
   root.style.colorScheme = value
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', value === 'dark' ? '#0A0F1E' : '#F4F6FD')
+  if (meta) meta.setAttribute('content', THEME_COLOR[skinValue]?.[value] || '#FFFFFF')
 }
 
 function sync() {
@@ -31,17 +50,25 @@ function sync() {
     : mode.value
 }
 
-apply(theme.value)
+apply(theme.value, skin.value)
 
-watch(theme, apply)
+watch([theme, skin], ([t, s]) => apply(t, s))
 
 watch(mode, (value) => {
   try {
-    localStorage.setItem(KEY, value)
+    localStorage.setItem(THEME_KEY, value)
   } catch {
     /* 隐私模式下忽略 */
   }
   sync()
+})
+
+watch(skin, (value) => {
+  try {
+    localStorage.setItem(SKIN_KEY, value)
+  } catch {
+    /* 同上 */
+  }
 })
 
 if (media && media.addEventListener) {
@@ -66,4 +93,8 @@ export function toggleTheme() {
 // 恢复「跟随系统」
 export function followSystem() {
   setMode('system')
+}
+
+export function setSkin(value) {
+  skin.value = value === 'paper' ? 'paper' : 'modern'
 }

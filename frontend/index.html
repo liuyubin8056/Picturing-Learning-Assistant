@@ -8,17 +8,22 @@
     <meta name="description" content="Picturing 智能拍照学习助手：拍下题目，AI 分步讲解、诊断薄弱点并生成针对性练习。" />
     <title>拍照答疑 · 智能拍照学习助手</title>
     <script>
-      // 首屏前应用主题，避免深色模式闪白；默认浅色
+      // 首屏前应用主题与皮肤，避免深色闪白、或先闪一下现代版再切纸感
       ;(function () {
         try {
           var saved = localStorage.getItem('spl_theme')
           var dark = saved === 'dark'
             || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           var t = dark ? 'dark' : 'light'
+          var skin = localStorage.getItem('spl_skin') === 'paper' ? 'paper' : 'modern'
           document.documentElement.dataset.theme = t
+          document.documentElement.dataset.skin = skin
           document.documentElement.style.colorScheme = t
           var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', t === 'dark' ? '#0A0F1E' : '#F4F6FD')
+          var color = skin === 'paper'
+            ? (dark ? '#101510' : '#F7F6EF')
+            : (dark ? '#0A0F1E' : '#F4F6FD')
+          if (meta) meta.setAttribute('content', color)
         } catch (e) {}
       })()
     </script>

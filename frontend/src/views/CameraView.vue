@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { askQuestion, submitFeedback, mediaUrl } from '../api'
 import { uploadResumable } from '../utils/upload'
 import { userId } from '../store/user'
+import { isPaper } from '../store/theme'
 import MarkdownView from '../components/MarkdownView.vue'
 import InlineText from '../components/InlineText.vue'
 import Icon from '../components/Icon.vue'
@@ -181,9 +182,12 @@ async function doFeedback(solved = false) {
 
     <!-- 首屏引导 -->
     <section v-if="!busy && !result && !error" class="hero">
-      <span class="hero-eq one">∫</span>
-      <span class="hero-eq two">∑</span>
-      <span class="hero-eq three">lim</span>
+      <span v-if="isPaper" class="hero-mark" aria-hidden="true">微积分</span>
+      <template v-else>
+        <span class="hero-eq one">∫</span>
+        <span class="hero-eq two">∑</span>
+        <span class="hero-eq three">lim</span>
+      </template>
       <p class="hero-eyebrow">
         <Icon name="sparkles" :size="13" :stroke="2" />
         AI 拍照答疑

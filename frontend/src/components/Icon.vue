@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { skin } from '../store/theme'
 
 const props = defineProps({
   name: { type: String, required: true },
@@ -103,7 +104,19 @@ const ICONS = {
   calendar: { paths: ['M4 6.5h16v14H4z', 'M8 3v4', 'M16 3v4', 'M4 11h16'] },
 }
 
-const icon = computed(() => ICONS[props.name] || ICONS.sparkles)
+// 皮肤级图标替代：纸感版把「闪光」类图标换成了书本/图表/印章风格，
+// 与其在几十处模板里写三元表达式，不如在这里按皮肤重定向一次。
+const SKIN_ALIAS = {
+  paper: {
+    sparkles: 'book',
+    target: 'award',
+  },
+}
+
+const icon = computed(() => {
+  const alias = SKIN_ALIAS[skin.value]?.[props.name]
+  return ICONS[alias || props.name] || ICONS.sparkles
+})
 </script>
 
 <template>

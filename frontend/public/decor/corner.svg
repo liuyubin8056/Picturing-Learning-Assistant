@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <g id="petal">
+      <ellipse cx="0" cy="-8.5" rx="5.2" ry="9.2" fill="#fdfcf7" stroke="#a9c4ad" stroke-width="0.9"/>
+      <path d="M0 -15.5 C 1.6 -11 1.4 -5.5 0 -2.4" stroke="#c9dcc8" stroke-width="0.7"/>
+    </g>
+    <g id="flower">
+      <use href="#petal" transform="rotate(0)"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <circle r="3.4" fill="#b39a62" opacity="0.9"/>
+      <circle r="1.7" fill="#8f7a4a"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0 C 9 -13 24 -11 31 -1 C 20 8 7 7 0 0Z" fill="#c9dcc8" opacity="0.62"/>
+      <path d="M3 0 C 12 -4 21 -4 28 -1" stroke="#7f9c84" stroke-width="0.7" opacity="0.75"/>
+    </g>
+    <g id="cloud">
+      <path d="M0 0 C 18 -10 34 -8 42 3 C 49 13 41 23 30 21 C 21 19 18 10 23 5 C 27 1 35 3 34 9" stroke="#8b9b8f" stroke-width="1" opacity="0.45"/>
+    </g>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfcf7" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e6efe1" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#c9dcc8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#c9dcc8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 墨染雾：从角落向中心扩散，止于边缘 -->
+  <circle cx="30" cy="30" r="260" fill="url(#wash)"/>
+  <circle cx="150" cy="20" r="120" fill="url(#wash)" opacity="0.7"/>
+  <circle cx="20" cy="180" r="140" fill="url(#wash)" opacity="0.6"/>
+
+  <!-- 古籍残页 / 绢片 -->
+  <g opacity="0.66">
+    <path d="M18 210 L132 188 L150 286 L30 306 Z" fill="url(#silk)" stroke="#b39a62" stroke-opacity="0.35" stroke-width="0.8"/>
+    <path d="M36 230 L124 214 M40 246 L126 230 M44 262 L116 247 M48 278 L106 264" stroke="#8b9b8f" stroke-opacity="0.35" stroke-width="0.7"/>
+    <path d="M188 26 L292 52 L274 148 L176 124 Z" fill="url(#silk)" stroke="#b39a62" stroke-opacity="0.3" stroke-width="0.8" transform="rotate(-4 230 80)"/>
+    <path d="M204 52 L276 68 M200 70 L272 86 M196 88 L266 104" stroke="#8b9b8f" stroke-opacity="0.32" stroke-width="0.7"/>
+  </g>
+
+  <!-- 枯枝主脉 -->
+  <g stroke="#5f7264" stroke-width="1.25" opacity="0.58">
+    <path d="M-18 44 C 78 66 118 118 138 196 C 152 252 140 316 174 372"/>
+    <path d="M-6 122 C 52 128 96 160 112 214"/>
+    <path d="M132 112 C 176 108 214 126 236 164"/>
+    <path d="M42 262 C 62 296 58 336 36 366"/>
+    <path d="M196 402 C 218 424 246 436 282 438" opacity="0.4"/>
+  </g>
+  <g stroke="#6f8a74" stroke-width="0.85" opacity="0.48">
+    <path d="M86 78 C 122 88 146 110 158 142"/>
+    <path d="M112 186 C 146 196 168 218 178 248"/>
+    <path d="M154 330 C 176 346 188 370 188 396"/>
+    <path d="M28 196 C 46 214 54 238 52 262"/>
+  </g>
+
+  <!-- 叶片 -->
+  <g>
+    <use href="#leaf" transform="translate(54 78) rotate(-28) scale(0.95)"/>
+    <use href="#leaf" transform="translate(104 104) rotate(-12) scale(0.8)"/>
+    <use href="#leaf" transform="translate(128 156) rotate(18) scale(0.9)"/>
+    <use href="#leaf" transform="translate(146 214) rotate(38) scale(0.75)"/>
+    <use href="#leaf" transform="translate(64 158) rotate(112) scale(0.85)"/>
+    <use href="#leaf" transform="translate(36 236) rotate(128) scale(0.75)"/>
+    <use href="#leaf" transform="translate(152 344) rotate(58) scale(0.8)"/>
+    <use href="#leaf" transform="translate(190 402) rotate(22) scale(0.7)"/>
+    <use href="#leaf" transform="translate(206 112) rotate(-40) scale(0.7)"/>
+    <use href="#leaf" transform="translate(238 158) rotate(8) scale(0.65)"/>
+  </g>
+
+  <!-- 细小藤蔓与卷云 -->
+  <g stroke="#9fbfa4" stroke-width="0.8" opacity="0.65">
+    <path d="M148 96 C 168 82 190 82 204 96 C 214 106 208 120 196 118 C 187 116 186 105 194 102"/>
+    <path d="M86 290 C 104 276 122 278 132 292 C 140 304 132 316 121 313"/>
+    <path d="M244 244 C 262 232 282 236 290 250 C 296 262 286 272 276 268"/>
+    <use href="#cloud" transform="translate(220 300) scale(0.9)"/>
+    <use href="#cloud" transform="translate(54 120) scale(0.7) rotate(24)"/>
+    <use href="#cloud" transform="translate(160 440) scale(0.8) rotate(-30)"/>
+  </g>
+
+  <!-- 白花与花簇 -->
+  <g opacity="0.92">
+    <use href="#flower" transform="translate(78 56) scale(1.15) rotate(14)"/>
+    <use href="#flower" transform="translate(126 88) scale(0.86) rotate(-22)"/>
+    <use href="#flower" transform="translate(154 140) scale(0.62) rotate(40)"/>
+    <use href="#flower" transform="translate(48 148) scale(0.7) rotate(-8)"/>
+    <use href="#flower" transform="translate(96 206) scale(0.95) rotate(66)"/>
+    <use href="#flower" transform="translate(34 282) scale(0.58) rotate(20)"/>
+    <use href="#flower" transform="translate(170 300) scale(0.72) rotate(-36)"/>
+    <use href="#flower" transform="translate(142 372) scale(0.55) rotate(12)"/>
+    <use href="#flower" transform="translate(224 188) scale(0.5) rotate(28)"/>
+    <use href="#flower" transform="translate(212 64) scale(0.6) rotate(-52)"/>
+  </g>
+
+  <!-- 蝶翼 -->
+  <g transform="translate(268 96) rotate(18)" opacity="0.55">
+    <path d="M0 0 C -18 -34 -56 -34 -54 -4 C -52 18 -22 26 0 6 Z" fill="#e6efe1" stroke="#8b9b8f" stroke-width="0.8"/>
+    <path d="M0 8 C -14 34 -46 42 -50 20 C -53 4 -26 -4 0 8 Z" fill="#fdfcf7" stroke="#a9c4ad" stroke-width="0.8"/>
+    <path d="M-8 0 C -22 -8 -36 -10 -46 -4 M-6 10 C -20 20 -30 26 -40 24" stroke="#8b9b8f" stroke-width="0.6" opacity="0.7"/>
+  </g>
+  <g transform="translate(300 130) rotate(-24) scale(0.7)" opacity="0.42">
+    <path d="M0 0 C 16 -28 50 -28 48 0 C 46 20 20 24 0 4 Z" fill="#e6efe1" stroke="#8b9b8f" stroke-width="0.9"/>
+  </g>
+
+  <!-- 破碎朱印 -->
+  <g transform="translate(214 236) rotate(-9)" opacity="0.5">
+    <path d="M0 0 H38 V38 H0 Z" stroke="#a44a3c" stroke-width="3.2" stroke-dasharray="17 3 9 4"/>
+    <path d="M7 7 H31 M7 14 H24 M7 21 H29 M7 28 H20" stroke="#a44a3c" stroke-width="1.6" opacity="0.65"/>
+    <path d="M32 2 L40 -4 M36 10 L43 8" stroke="#a44a3c" stroke-width="1.3"/>
+  </g>
+
+  <!-- 墨点 / 飞溅 -->
+  <g fill="#3c5a48">
+    <circle cx="190" cy="222" r="2.1" opacity="0.45"/>
+    <circle cx="202" cy="230" r="1.1" opacity="0.4"/>
+    <circle cx="182" cy="238" r="0.9" opacity="0.35"/>
+    <circle cx="250" cy="72" r="1.4" opacity="0.3"/>
+    <circle cx="58" cy="326" r="1.6" opacity="0.35"/>
+    <circle cx="70" cy="338" r="0.8" opacity="0.3"/>
+    <circle cx="34" cy="190" r="1.2" opacity="0.28"/>
+    <circle cx="166" cy="462" r="1.5" opacity="0.3"/>
+  </g>
+
+  <!-- 细线云纹边框 -->
+  <g stroke="#b39a62" stroke-width="0.9" opacity="0.35">
+    <path d="M0 360 C 24 348 40 350 52 362 C 62 372 58 386 46 384"/>
+    <path d="M0 372 C 18 364 28 366 36 374"/>
+    <path d="M238 0 C 246 20 244 38 232 50"/>
+  </g>
+</svg>

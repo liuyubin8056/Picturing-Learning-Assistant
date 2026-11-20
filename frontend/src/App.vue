@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { userId, currentUser, clearLogin } from './store/user'
+import { isPaper } from './store/theme'
 import Icon from './components/Icon.vue'
 
 const route = useRoute()
@@ -76,10 +77,19 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="app-shell" :class="{ wide: isWide }">
+    <!-- 纸感皮肤的四角线稿纹样；现代版不渲染，避免影响布局与性能 -->
+    <div v-if="isPaper" class="stage-deco" aria-hidden="true">
+      <span class="deco-tl"></span>
+      <span class="deco-tr"></span>
+      <span class="deco-bl"></span>
+      <span class="deco-br"></span>
+    </div>
+
     <div ref="bodyEl" class="app-body">
       <header v-if="!isBare" class="appbar" :class="{ scrolled }">
         <router-link to="/camera" class="logo" aria-label="回到首页">
-          <Icon name="sparkles" :size="21" :stroke="1.9" />
+          <img v-if="isPaper" src="/brand/mark.png" alt="" />
+          <Icon v-else name="sparkles" :size="21" :stroke="1.9" />
         </router-link>
         <div class="appbar-text">
           <h1>{{ title }}</h1>
@@ -94,7 +104,7 @@ onBeforeUnmount(() => {
         </router-link>
       </header>
 
-      <p v-if="!isBare" class="route-sub">{{ subtitle }}</p>
+      <p v-if="!isBare && !isPaper" class="route-sub">{{ subtitle }}</p>
 
       <!-- keep-alive：切到其它页再回来，拍照/练习的进度不被清空（登录页不缓存） -->
       <router-view v-slot="{ Component }">

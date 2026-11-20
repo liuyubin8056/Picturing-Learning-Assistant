@@ -17,7 +17,7 @@ import {
 import { saveJsonFile, readJsonFile } from '../utils/saveFile'
 import { userId, setUserId, currentUser, clearLogin, applyLogin } from '../store/user'
 import { useRouter } from 'vue-router'
-import { mode, setMode } from '../store/theme'
+import { mode, setMode, skin } from '../store/theme'
 import MarkdownView from '../components/MarkdownView.vue'
 import Icon from '../components/Icon.vue'
 
@@ -444,7 +444,7 @@ function emptyText() {
           <span class="card-ico neutral"><Icon name="sun" :size="20" /></span>
           <div class="card-head-text">
             <div class="card-title">外观</div>
-            <div class="card-sub">选择界面亮度，设置保存在本机</div>
+            <div class="card-sub">亮度与界面风格，设置保存在本机</div>
           </div>
         </div>
 
@@ -461,6 +461,17 @@ function emptyText() {
             <span v-if="mode === t.value" class="tp-check"><Icon name="check" :size="11" :stroke="3" /></span>
           </button>
         </div>
+
+        <router-link class="row-link" to="/settings">
+          <span class="row-ico"><Icon name="grid" :size="17" :stroke="1.9" /></span>
+          <span class="row-text">
+            <b>界面风格</b>
+            <small>现代简约 / 仿古纸感，可自由切换</small>
+          </span>
+          <span class="row-val">{{ skin === 'paper' ? '仿古纸感' : '现代简约' }}</span>
+          <Icon name="chevron-down" :size="15" :stroke="2" class="row-chev" />
+        </router-link>
+
         <p class="hint theme-note">深色模式在夜间刷题更护眼；选择「跟随系统」时会随手机或电脑自动切换。</p>
       </section>
     </template>
@@ -1012,6 +1023,65 @@ function emptyText() {
   margin-bottom: 0;
   font-size: 11px;
   line-height: 1.6;
+}
+
+/* 设置页入口：与上面的明暗三选一区分开，做成一行可点的条目 */
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  text-decoration: none;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.row-link:hover {
+  border-color: var(--brand-ring);
+}
+
+.row-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: var(--brand-weak);
+  color: var(--brand-ink);
+}
+
+.row-text {
+  min-width: 0;
+}
+
+.row-text b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.row-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.row-val {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.row-chev {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+  transform: rotate(-90deg);
 }
 
 .card-ico.violet {
