@@ -438,7 +438,9 @@ function emptyText() {
         </div>
       </section>
 
-      <!-- 外观设置 -->
+    </template>
+
+    <!-- 外观设置：放在两个 tab 之外，默认页也能看到入口 -->
       <section class="card">
         <div class="card-head">
           <span class="card-ico neutral"><Icon name="sun" :size="20" /></span>
@@ -474,7 +476,6 @@ function emptyText() {
 
         <p class="hint theme-note">深色模式在夜间刷题更护眼；选择「跟随系统」时会随手机或电脑自动切换。</p>
       </section>
-    </template>
 
     <!-- 导出说明：先把"存哪儿、什么格式、别丢"讲清楚，再让用户点 -->
     <teleport to="body">
