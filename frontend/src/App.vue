@@ -99,7 +99,8 @@ onBeforeUnmount(() => {
             <span>{{ displayName }}<template v-if="currentUser?.is_demo"> · 演示</template></span>
           </p>
         </div>
-        <router-link to="/profile" class="avatar" :aria-label="`${displayName} 的档案`">
+        <!-- 头像即设置入口：账户信息、导入导出、退出登录、外观都在设置页 -->
+        <router-link to="/settings" class="avatar" :aria-label="`${displayName} 的头像，进入设置`">
           <span>{{ avatarText }}</span>
         </router-link>
       </header>
@@ -121,7 +122,7 @@ onBeforeUnmount(() => {
         v-for="t in tabs"
         :key="t.path"
         :to="t.path"
-        :class="{ on: route.path === t.path }"
+        :class="{ on: route.path === t.path || (t.path === '/profile' && route.path === '/settings') }"
         :aria-current="route.path === t.path ? 'page' : undefined"
       >
         <span class="tab-ic"><Icon :name="t.icon" :size="21" :stroke="1.9" /></span>
