@@ -56,6 +56,10 @@ class Settings(BaseSettings):
     auth_code_ttl_seconds: int = 300     # 验证码 5 分钟
     auth_code_cooldown: int = 60         # 同邮箱重发冷却
     allow_demo_login: bool = True        # 演示账号免登录入口（生产请关）
+    # 登录页的「一键进入演示账号」：演示讲课时不用先登管理员。
+    # 默认关闭——公开入口等于把演示账号（能看到的数据）开放给任何人。
+    # 只在本机讲课/验收时临时开启：ALLOW_DEMO_PUBLIC_ENTRY=1，讲完改回 0。
+    allow_demo_public_entry: bool = False
     # 演示账号是否可以查看"任意用户"的数据。默认关：
     # 关了之后演示账号只能看自己（1001），汇报时切换账号才临时打开。
     # 为什么两个开关：ALLOW_DEMO_LOGIN 是"能不能进"，这个是"进去能看多少"。

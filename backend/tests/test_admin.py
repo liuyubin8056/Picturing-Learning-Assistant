@@ -276,3 +276,45 @@ def test_timeline_rejects_bad_range(client: TestClient):
     assert client.get(
         "/api/v1/admin/timeline", params={"start": "2026-11-01"}
     ).status_code == 400
+
+
+def test_demo_entry_off_by_default(client: TestClient):
+    """登录页的公开演示入口必须默认关闭：不可见，也登不进。"""
+    from app.config import get_settings
+
+    s = get_settings()
+    prev = s.allow_demo_public_entry
+    s.allow_demo_public_entry = False
+    try:
+        app.dependency_overrides.pop(current_user, None)
+        r = client.get("/api/v1/auth/demo-entry")
+        assert r.status_code == 200
+        assert r.json()["available"] is False
+        assert client.post("/api/v1/auth/demo-entry").status_code == 403
+    finally:
+        s.allow_demo_public_entry = prev
+
+
+def test_demo_entry_works_when_explicitly_enabled(client: TestClient):
+    """显式打开开关后，登录页无需先登录即可进入演示账号 1001。"""
+    from sqlmodel import Session
+
+    from app.config import get_settings
+    from app.db import engine
+    from app.models import User
+
+    with Session(engine) as s:
+        s.add(User(id=1001, nickname="演示同学", is_demo=True))
+        s.commit()
+
+    cfg = get_settings()
+    prev = cfg.allow_demo_public_entry
+    cfg.allow_demo_public_entry = True
+    try:
+        app.dependency_overrides.pop(current_user, None)
+        assert client.get("/api/v1/auth/demo-entry").json()["available"] is True
+        r = client.post("/api/v1/auth/demo-entry")
+        assert r.status_code == 200, r.text
+        assert r.json()["user"]["id"] == 1001
+    finally:
+        cfg.allow_demo_public_entry = prev

@@ -155,6 +155,11 @@ export const logout = () => request('/auth/logout', { method: 'POST' })
 
 export const demoLogin = () => request('/auth/demo-login', { method: 'POST' })
 
+// 登录页的公开演示入口：后端用 ALLOW_DEMO_PUBLIC_ENTRY 显式开启；
+// 关闭时 getDemoEntry 返回 { available: false }，登录页不显示卡片。
+export const getDemoEntry = () => request('/auth/demo-entry')
+export const demoEntryLogin = () => request('/auth/demo-entry', { method: 'POST' })
+
 // 导出我的全部数据（JSON 下载）。走 fetch 是因为要带 Cookie，
 // 且失败时能拿到后端的错误说明而不是一个空白页。
 /** 取导出数据：返回 { blob, filename }，由调用方决定存哪儿 */

@@ -312,6 +312,41 @@ def demo_login(
     )
 
 
+@router.get("/demo-entry", summary="登录页的演示入口是否可用（无需登录）")
+def demo_entry_status():
+    """给登录页判断要不要显示「进入演示账号」卡片。
+
+    必须同时满足：ALLOW_DEMO_LOGIN=1 且 ALLOW_DEMO_PUBLIC_ENTRY=1。
+    默认关闭，只在本机演示时临时打开。
+    """
+    s = get_settings()
+    return {"available": bool(s.allow_demo_login and s.allow_demo_public_entry)}
+
+
+@router.post("/demo-entry", response_model=LoginOut, summary="登录页一键进入演示账号（需显式开启）")
+def demo_entry_login(
+    request: Request,
+    response: Response,
+    x_client: str | None = Header(None),
+    session: Session = Depends(get_session),
+):
+    """登录页的公开演示入口。
+
+    与 /demo-login 的区别：这里不需要先登录，但**只有显式打开开关才可用**
+    （ALLOW_DEMO_PUBLIC_ENTRY=1）。管理员专用入口不受影响。
+    """
+    s = get_settings()
+    if not (s.allow_demo_login and s.allow_demo_public_entry):
+        raise HTTPException(403, "演示入口未开启")
+    demo = session.get(User, 1001)
+    if not demo:
+        raise HTTPException(404, "演示账号不存在（先运行种子脚本）")
+    return _login_response(
+        session, demo, False, response,
+        _client_kind(x_client), request.headers.get("user-agent"),
+    )
+
+
 # ---------------- 注销账号 ----------------
 
 @router.delete("/account", summary="注销账号并清除学习数据")

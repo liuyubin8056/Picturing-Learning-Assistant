@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { sendEmailCode, loginByCode, setNickname } from '../api'
+import { sendEmailCode, loginByCode, setNickname, getDemoEntry, demoEntryLogin } from '../api'
 import { applyLogin } from '../store/user'
 import { isPaper } from '../store/theme'
 import Icon from '../components/Icon.vue'
@@ -109,6 +109,35 @@ async function saveName() {
 function finish() {
   const target = typeof route.query.redirect === 'string' ? route.query.redirect : '/camera'
   router.replace(target)
+}
+
+// ---------- 演示账号入口（需后端 ALLOW_DEMO_PUBLIC_ENTRY=1 才显示）----------
+const demoAvailable = ref(false)
+const demoBusy = ref(false)
+
+onMounted(async () => {
+  try {
+    const r = await getDemoEntry()
+    demoAvailable.value = !!r?.available
+  } catch {
+    /* 拿不到状态就不显示入口，不影响正常登录 */
+  }
+})
+
+async function enterDemo() {
+  if (demoBusy.value) return
+  demoBusy.value = true
+  error.value = ''
+  try {
+    const r = await demoEntryLogin()
+    applyLogin(r)
+    window.__toast?.('已进入演示账号')
+    finish()
+  } catch (e) {
+    error.value = e.message || '演示入口不可用'
+  } finally {
+    demoBusy.value = false
+  }
 }
 
 </script>
@@ -254,6 +283,21 @@ function finish() {
         <Icon name="alert" :size="15" :stroke="2" />
         <span>{{ error }}</span>
       </div>
+    </section>
+
+    <!-- 演示账号入口：后端显式开关关闭时不渲染 -->
+    <section v-if="demoAvailable" class="card demo-card">
+      <div class="card-head">
+        <span class="card-ico neutral"><Icon name="play" :size="20" /></span>
+        <div class="card-head-text">
+          <div class="card-title">先看看效果</div>
+          <div class="card-sub">演示账号自带一周学习数据，可以随便点</div>
+        </div>
+      </div>
+      <button class="btn block" :disabled="demoBusy" @click="enterDemo">
+        <Icon name="play" :size="15" :stroke="2" />
+        {{ demoBusy ? '进入中…' : '进入演示账号' }}
+      </button>
     </section>
 
     <p class="foot">

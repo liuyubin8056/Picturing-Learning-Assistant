@@ -65,7 +65,7 @@ const router = createRouter({
   ],
 })
 
-// 路由守卫：未登录一律去登录页（演示账号可在登录页一键进入）
+// 路由守卫：未登录一律去登录页（登录页是否有演示入口由后端 ALLOW_DEMO_PUBLIC_ENTRY 决定）
 router.beforeEach(async (to) => {
   if (to.meta.public) return true
   if (!authReady.value) await bootstrapAuth()
